@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Romantic Valentine Quiz</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      font-family: "Georgia", serif;
+      text-align: center;
+      padding: 50px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      color: #333;
+      position: relative;
+    }
+    .card {
+      background: rgba(255,255,255,0.9);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 0 20px rgba(255,105,180,0.4);
+      display: inline-block;
+      width: 70%;
+      transform: translateX(100%);
+      transition: transform 0.8s ease-in-out;
+      position: relative;
+    }
+    .card.show { transform: translateX(0); }
+    h1 {
+      color: #ff1493;
+      text-shadow: 0 0 12px rgba(255,105,180,0.8);
+      animation: pulseGlow 2s infinite;
+    }
+    p { font-size: 20px; color: #333; opacity: 0; animation: fadeIn 1s forwards; }
+    button {
+      margin: 10px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 25px;
+      background-color: #ff69b4;
+      color: #fff;
+      cursor: pointer;
+      font-size: 18px;
+      transition: transform 0.3s, background-color 0.3s;
+      box-shadow: 0 0 10px rgba(255,105,180,0.5);
+      position: relative;
+      animation: pulseGlow 2s infinite;
+    }
+    button:hover { background-color: #ff1493; transform: scale(1.1); }
+    textarea {
+      width: 80%;
+      height: 120px;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 16px;
+      background: #fff0f5;
+      color: #ff1493;
+      border: 1px solid #ff69b4;
+      box-shadow: 0 0 10px rgba(255,105,180,0.5);
+    }
+    #result img, #result video {
+      margin-top: 20px;
+      max-width: 350px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(255,105,180,0.5);
+    }
+    #typewriter {
+      font-size: 20px;
+      color: #ff1493;
+      white-space: pre-wrap;
+      text-align: center;
+      min-height: 100px;
+      text-shadow: 0 0 8px rgba(255,105,180,0.7);
+    }
+    @keyframes pulseGlow {
+      0% { text-shadow: 0 0 5px rgba(255,105,180,0.6); }
+      50% { text-shadow: 0 0 20px rgba(255,105,180,1); }
+      100% { text-shadow: 0 0 5px rgba(255,105,180,0.6); }
+    }
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes fallingHearts {
+      0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(600px) rotate(360deg); opacity: 0; }
+    }
+    .heart {
+      position: fixed;
+      top: -50px;
+      font-size: 24px;
+      color: #ff69b4;
+      animation: fallingHearts 5s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes glowText {
+      0% { opacity: 0; transform: scale(0.8); text-shadow: 0 0 5px #ff69b4; }
+      50% { opacity: 1; transform: scale(1.1); text-shadow: 0 0 20px #ff69b4; }
+      100% { opacity: 1; transform: scale(1); text-shadow: 0 0 10px #ff69b4; }
+    }
+    .glowMessage {
+      font-size: 28px;
+      color: #ff1493;
+      animation: glowText 3s ease-in-out forwards;
+    }
+  </style>
+</head>
+<body>
+  <button onclick="document.getElementById('bgMusic').play()">jangan lupa play musicnya yaaa hehe🎶</button>
+
+<audio id="bgMusic" loop>
+  <source src="first_song.mp3" type="audio/mp3">
+</audio>
+  <audio id="typeSound">
+    <source src="typewriter.mp3" type="audio/mp3">
+  </audio>
+
+  <div class="card show" id="card">
+    <h1>💖 Our Valentine Journey 💖</h1>
+    <div id="quiz">
+      <p id="question">Slide 1: Do you want to be my Valentine forever?</p>
+      <button onclick="nextSlide('yes')">Yes 💖</button>
+      <button id="noBtn">No 🙅</button>
+    </div>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    let step = 1;
+
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.floor(Math.random() * 200) - 100;
+      const y = Math.floor(Math.random() * 200) - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    function slideTransition(callback) {
+      const card = document.getElementById("card");
+      card.classList.remove("show");
+      setTimeout(() => { callback(); card.classList.add("show"); }, 400);
+    }
+
+    function nextSlide(answer) {
+      if (step === 1 && answer === 'yes') {
+        slideTransition(() => {
+          document.getElementById("quiz").innerHTML = `
+            <p>Slide 2: What makes you fall in love with me the most? 💖</p>
+            <button onclick="goToSlide3('my smile 😊')">my smile 😊</button>
+            <button onclick="goToSlide3('my kindness 💖')">my kindness 💖</button>
+            <button onclick="goToSlide3('my silliness 🤭')">my silliness 🤭</button>
+          `;
+        });
+        step = 2;
+      }
+    }
+
+    function goToSlide3(answer) {
+      let reply = "";
+      if (answer.includes("smile")) reply = "senyum ye, iyasih emang semyumku bikin kangen hehe 🤭";
+      if (answer.includes("kindness")) reply = "hehe bisa aja kamuu... padahal aku kadang suka bikin sedii huhuuu 😅";
+      if (answer.includes("silliness")) reply = "Hehe, artinyaa kamuu sukaa karena akuu lucuu yaahhh hehe 🤪";
+
+      slideTransition(() => {
+        document.getElementById("quiz").innerHTML = `
+          <p>You chose: ${answer}</p>
+          <p><em>My reply:</em> ${reply}</p>
+          <p>Slide 3: If love is a journey, where do you want us to go together? 🌍</p>
+          <button onclick="goToSlide4('koriyahh')">koriyah</button>
+          <button onclick="goToSlide4('new york')">new york </button>
+          <button onclick="goToSlide4('around the world with me ')">around the world with me </button>
+        `;
+      });
+      step = 3;
+    }
+
+    function goToSlide4(answer) {
+      let reply = "";
+      if (answer.includes("koriyah")) reply = "shaappp, tapi ini akhir tahun yaahh suda hehe 🤭";
+      if (answer.includes("new york")) reply = "mwww bangettt akuu juga maww melihat city light yangg sangatt bagus hehe 😅";
+      if (answer.includes("around the world with me")) reply = "kalau ini aku mau bangettt ngelilingin dunia sama kamuuu";
+
+      slideTransition(() => {
+        document.getElementById("quiz").innerHTML = `
+          <p>You chose: ${answer}</p>
+          <p><em>My reply:</em> ${reply}</p>
+          <p>Slide 4: Which word describes our love best? 💖</p>
+          <button onclick="goToSlide5('Eternal 🌹')">Eternal 🌹</button>
+          <button onclick="goToSlide5('Sweet 🍯')">Sweet 🍯</button>
+          <button onclick="goToSlide5('Magical ✨')">Magical ✨</button>
+        `;
+      });
+      step = 4;
+    }
+
+    function goToSlide5(answer) {
+      let reply = "";
+      if (answer.includes("Eternal")) reply = "akuu juga maw selamanyaaa sayaangg  🤭";
+      if (answer.includes("Sweet")) reply = "emangg akuu manis bangettt hehe noo nooo aku kepedeann huhu 🍵";
+      if (answer.includes("Magical")) reply = "Magical? Itu artinya aku cenayaangg hehe✨";
+
+      slideTransition(() => {
+        document.getElementById("quiz").innerHTML = `
+          <p>You chose: ${answer}</p>
+          <p><em>My reply:</em> ${reply}</p>
+          <p>Slide 5: Apa yang mau kamu ucapin di hari Valentine yang kedua ini? 💌</p>
+          <textarea id="valentineInput" placeholder="Tulis sesuatu di sini..."></textarea><br>
+          <button onclick="showMyMessage()">Next ➡️</button>
+        `;
+      });
+      step = 5;
+    }
+
+    function showMyMessage() {
+      slideTransition(() => {
+        document.getElementById("quiz").innerHTML = `
+          <p>Slide 6: Kata-kata dariku untukmu ✨</p>
+          <div id="typewriter"></div>
+          <button onclick="showMedia()">Next ➡️</button>
+        `;
+        typeWriterEffect("Yeyyy sudaa valentine yang kedua akhirnyaaaa sudaa lebihh satu tahun yaahhhh hehe, akhirnya kita menjalanin valentine yang kedua ini akuu bener benerr nggak ekspek kita merayakan valentine yang keduaa akuu bener benerr sayaang banget sama kamuu jangan pergii yaaa akuu mauuu valentine yang ke 3 dan seterusnya akuu mau sama kamuu selaluu maaaf kalau akuu sering buat kamu sedii maaff kalau akuu banyak kurangnyaa maaaff akuu belum bisa ngasih apa yang kamuu sukaaa, tapiii akuu bakal jadi yang lebih baikk lagii kok sayaangg akuu janjiii, ailafyuuu sayaanggkuu sam aku teruss yaa akuu sayaang banget sama kamuu oiyaaa happy valentine dayy yaahhh hihi btw hiraukan sara ketikannya yaaa hehe ");
+      });
+      step = 6;
+    }
+
+    function typeWriterEffect(text) {
+  let i = 0;
+  const speed = 60; // semakin besar, semakin lambat
+  const sound = document.getElementById("typeSound");
+
+  function typing() {
+    if (i < text.length) {
+      document.getElementById("typewriter").innerHTML += text.charAt(i);
+
+      // mainkan suara hanya kalau bukan spasi
+      if (text.charAt(i) !== " ") {
+        sound.currentTime = 0; // reset ke awal
+        sound.play();
+      }
+
+      i++;
+      setTimeout(typing, speed);
+    }
+      }
+      typing();
+    }
+
+    function showMedia() {
+      const valentineText = document.getElementById("valentineInput") ? document.getElementById("valentineInput").value : "";
+      slideTransition(() => {
+        document.getElementById("quiz").style.display = "none";
+        document.getElementById("result").innerHTML = `
+          <p>Slide 7: Our Sweet Memories 🎬</p>
+          <img src="valentineeee.jpg" alt="Foto Kita">
+          <video controls>
+            <source src="ailaafyuuu.mp4" type="video/mp4">
+          </video>
+          <p>Happy Valentine’s Day 🤍  
+          "Forever yours, with love that grows each day." 🌹</p>
+          ${valentineText ? `<p><strong>Your message:</strong> ${valentineText}</p>` : ""}
+        `;
+      });
+      step = 7;
+    }
+  </script>
+</body>
+</html>
